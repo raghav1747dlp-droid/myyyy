@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Document Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Icons (optional) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Document Manager</h1>
+      <div class="user-area" id="user-area">
+        <button id="btn-signin">Sign in</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="upload-panel">
+        <h2>Upload Document</h2>
+        <form id="upload-form">
+          <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx" />
+          <input type="text" id="title-input" placeholder="Title (e.g. Purchase Bill)" />
+          <input type="text" id="tags-input" placeholder="Tags (comma separated)" />
+          <textarea id="notes-input" placeholder="Notes (optional)"></textarea>
+          <div class="actions">
+            <button type="submit" id="upload-btn">Upload</button>
+            <progress id="upload-progress" value="0" max="100" style="display:none;"></progress>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-panel">
+        <div class="list-controls">
+          <input id="search-input" type="search" placeholder="Search title, tags, notes..." />
+          <select id="filter-type">
+            <option value="">All types</option>
+            <option value="pdf">PDF</option>
+            <option value="image">Image</option>
+            <option value="doc">Document</option>
+          </select>
+          <button id="refresh-btn">Refresh</button>
+        </div>
+
+        <div id="items" class="items"></div>
+
+        <div class="pagination">
+          <button id="prev-page" disabled>Prev</button>
+          <span id="page-info">Page 1</span>
+          <button id="next-page" disabled>Next</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Built with Firebase — secure your data in project settings.</small>
+    </footer>
+  </div>
+
+  <template id="item-template">
+    <div class="item">
+      <div class="item-meta">
+        <div class="item-title"></div>
+        <div class="item-tags"></div>
+        <div class="item-date"></div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-preview">Preview</button>
+        <a class="btn-download" target="_blank" rel="noopener">Download</a>
+        <button class="btn-delete">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
